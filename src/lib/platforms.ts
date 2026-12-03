@@ -1,0 +1,58 @@
+import type { Movie, PlatformId, WatchAccess } from '../types'
+
+export const PLATFORMS: Record<
+  PlatformId,
+  { name: string; short: string; search: (title: string) => string }
+> = {
+  netflix: {
+    name: 'Netflix',
+    short: 'Netflix',
+    search: (title) => `https://www.netflix.com/search?q=${encodeURIComponent(title)}`,
+  },
+  prime: {
+    name: 'Prime Video',
+    short: 'Prime Video',
+    search: (title) =>
+      `https://www.primevideo.com/search?phrase=${encodeURIComponent(title)}`,
+  },
+  jiohotstar: {
+    name: 'JioHotstar',
+    short: 'JioHotstar',
+    search: (title) =>
+      `https://www.hotstar.com/in/search?q=${encodeURIComponent(title)}`,
+  },
+  zee5: {
+    name: 'ZEE5',
+    short: 'ZEE5',
+    search: (title) => `https://www.zee5.com/search?q=${encodeURIComponent(title)}`,
+  },
+  sonyliv: {
+    name: 'SonyLIV',
+    short: 'SonyLIV',
+    search: (title) => `https://www.sonyliv.com/search?q=${encodeURIComponent(title)}`,
+  },
+  mxplayer: {
+    name: 'Amazon MX Player',
+    short: 'MX Player',
+    search: (title) => `https://www.mxplayer.in/search?q=${encodeURIComponent(title)}`,
+  },
+}
+
+export const ACCESS_LABEL: Record<WatchAccess, string> = {
+  subscription: 'Subscription',
+  'with-ads': 'Free with ads',
+}
+
+export function youtubeWatchUrl(movie: Pick<Movie, 'title' | 'trailerId'>): string {
+  if (movie.trailerId) return `https://www.youtube.com/watch?v=${movie.trailerId}`
+  return `https://www.youtube.com/results?search_query=${encodeURIComponent(
+    `${movie.title} official trailer`,
+  )}`
+}
+
+export function youtubeEmbedUrl(trailerId: string): string {
+  return `https://www.youtube-nocookie.com/embed/${trailerId}`
+}
+
+export const AVAILABILITY_NOTE =
+  'India catalogue, checked December 2026. Apps change their libraries, so each button opens that platform’s own search rather than a link that can go dead.'
