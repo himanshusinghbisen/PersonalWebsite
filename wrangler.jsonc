@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "desicinemahub",
+  "account_id": "b02b3fcf728c9512c3d60148dec91cc5",
+  "compatibility_date": "2026-11-29",
+  "build": {
+    "command": "npm run build"
+  },
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "none",
+    "not_found_handling": "single-page-application"
+  },
+  "previews": {}
+}

@@ -1,46 +1,37 @@
-# PersonalWebsite
+# Desi Cinema Hub
 
-A modern personal website / portfolio built with **React**, **TypeScript**, and **Vite**.
+A guide to Bollywood and Indian films. Pick a genre or an artist, read a short synopsis, see which OTT app has the film in India, open the official YouTube trailer, and get another film because of the one you chose.
 
-## Features
-
-- Responsive, accessible single-page layout (hero, about, projects, contact)
-- Interactive contact form with client-side validation
-- Fast dev server and optimized production build via Vite
-- Unit + component tests with Vitest and Testing Library
-
-## Getting started
-
-Requires Node.js 20+ and npm.
-
-```bash
-npm ci          # install dependencies (use `npm install` to update the lockfile)
-npm run dev     # start the dev server at http://localhost:5173
-```
+Built with React, TypeScript, and Vite. Film data lives in `src/data/movies.ts`. Synopses are written for this site. Streaming offers were checked for India in December 2026 and link to each app’s own search, because catalogues move.
 
 ## Scripts
 
-| Command            | Description                                  |
-| ------------------ | -------------------------------------------- |
-| `npm run dev`      | Start the Vite dev server (port 5173)        |
-| `npm run build`    | Type-check and build for production (`dist`) |
-| `npm run preview`  | Preview the production build locally         |
-| `npm run lint`     | Run ESLint over the project                  |
-| `npm test`         | Run the test suite once                      |
-| `npm run test:watch` | Run tests in watch mode                    |
-
-## Project structure
-
-```
-src/
-  components/    UI sections (Navbar, Hero, About, Projects, Contact)
-  data/          Editable site content (profile, skills, projects, socials)
-  test/          Test setup
-  App.tsx        Page composition
-  index.css      Global styles / theme tokens
+```bash
+npm ci
+npm run dev       # http://localhost:5173
+npm run build
+npm run preview
+npm test
+npm run lint
 ```
 
-## Cloud Agent environment
+## Free hosting
 
-This repo ships a `.cursor/environment.json` that installs dependencies with
-`npm ci` and runs the Vite dev server on port 5173 in a `dev` terminal.
+The site is a static `dist/` folder, so either host below is free.
+
+### Cloudflare Workers → desicinemahub
+
+1. Push this project to a GitHub repository.
+2. In Cloudflare, create a Worker named **desicinemahub** and connect this repository.
+3. Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
+4. Leave `VITE_BASE` unset (it defaults to `/`).
+5. `wrangler.jsonc` serves `index.html` for unknown paths, so film links keep working.
+
+### GitHub Pages → himanshusinghbisen.github.io/desicinemahub
+
+1. Create a public repository named **desicinemahub**.
+2. Push this project to its `main` branch.
+3. Under Settings → Pages, set the source to **GitHub Actions**.
+4. `.github/workflows/pages.yml` builds with `VITE_BASE=/desicinemahub/` and deploys.
+
+A repository named `username.github.io` needs `VITE_BASE=/` instead of the repo name.
