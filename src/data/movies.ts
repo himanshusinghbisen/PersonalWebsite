@@ -1,4 +1,5 @@
 import type { Movie } from '../types'
+import { nowPlaying } from './now-playing'
 import { since2020 } from './since-2020'
 
 /**
@@ -535,6 +536,7 @@ export const movies: Movie[] = [
     justwatch: 'https://www.justwatch.com/in/movie/the-great-indian-kitchen',
   },
   ...since2020,
+  ...nowPlaying,
 ]
 
 export const FEATURED_ID = '12th-fail'

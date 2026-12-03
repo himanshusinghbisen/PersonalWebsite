@@ -12,7 +12,7 @@ export type Genre =
   | 'Sports'
   | 'Thriller'
 
-export type Language = 'Hindi' | 'Tamil' | 'Telugu' | 'Kannada' | 'Malayalam'
+export type Language = 'Hindi' | 'Tamil' | 'Telugu' | 'Kannada' | 'Malayalam' | 'English'
 
 export type Mood = 'feel-good' | 'edge' | 'epic' | 'heart' | 'true'
 
@@ -35,7 +35,8 @@ export interface Movie {
   id: string
   title: string
   year: number
-  runtime: number
+  /** Minutes. Omitted when a film is dated but no runtime has been published. */
+  runtime?: number
   language: Language
   genres: Genre[]
   mood: Mood
@@ -50,6 +51,8 @@ export interface Movie {
   watch: WatchOffer[]
   /** JustWatch India page used to check offers in December 2026. */
   justwatch: string
+  /** Cinema date for a film that has not opened yet, e.g. "24 December 2026". */
+  opens?: string
 }
 
 export interface Suggestion {

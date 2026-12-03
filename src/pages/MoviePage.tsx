@@ -41,7 +41,8 @@ export function MoviePage() {
           <p className="tagline">{movie.tagline}</p>
           <p className="synopsis">{movie.synopsis}</p>
           <ul className="facts">
-            <li>{formatRuntime(movie.runtime)}</li>
+            {movie.runtime ? <li>{formatRuntime(movie.runtime)}</li> : null}
+            {movie.opens ? <li>In cinemas {movie.opens}</li> : null}
             <li>
               Directed by <Link to={`/artist/${slugify(movie.director)}`}>{movie.director}</Link>
             </li>

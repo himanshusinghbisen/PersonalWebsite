@@ -15,7 +15,11 @@ export function WatchOffers({ movie }: { movie: Movie }) {
         <h2 id="where-heading">Where to watch</h2>
         <p>{AVAILABILITY_NOTE}</p>
       </div>
-      {movie.watch.length === 0 ? (
+      {movie.opens && movie.watch.length === 0 ? (
+        <p className="empty-inline">
+          In cinemas on {movie.opens}. No India streaming offer is listed yet.
+        </p>
+      ) : movie.watch.length === 0 ? (
         <p className="empty-inline">
           No subscription offer turned up for India when this shelf was checked. Start with the
           trailer, then confirm the apps on JustWatch.

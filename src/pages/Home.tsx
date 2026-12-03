@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { movies, FEATURED_ID } from '../data/movies'
+import { TRENDING_IDS, UPCOMING_IDS } from '../data/now-playing'
 import { GENRE_COPY, MOODS } from '../data/genres'
 import { getMovie, genresInUse } from '../lib/catalog'
 import { similarMovies } from '../lib/suggest'
@@ -9,8 +10,8 @@ import { useState } from 'react'
 
 export function Home() {
   const featured = getMovie(FEATURED_ID)!
-  const spotlight = ['rrr', 'kantara', 'laapataa-ladies', 'andhadhun']
-    .map((id) => getMovie(id)!)
+  const trending = TRENDING_IDS.map((id) => getMovie(id)!)
+  const upcoming = UPCOMING_IDS.map((id) => getMovie(id)!)
   const [picked, setPicked] = useState<string | null>(null)
   const selected = picked ? getMovie(picked) : undefined
   const suggestions = selected ? similarMovies(selected, movies, 4) : []
@@ -45,13 +46,27 @@ export function Home() {
         </Link>
       </section>
 
-      <section className="rail" aria-labelledby="spotlight-heading">
+      <section className="rail" aria-labelledby="trending-heading">
         <div className="section-head">
-          <h2 id="spotlight-heading">On the shelf right now</h2>
+          <h2 id="trending-heading">Trending</h2>
           <Link to="/movies">All films</Link>
         </div>
         <div className="grid">
-          {spotlight.map((movie) => (
+          {trending.map((movie) => (
+            <MovieCard key={movie.id} movie={movie} />
+          ))}
+        </div>
+      </section>
+
+      <section className="rail" aria-labelledby="upcoming-heading">
+        <div className="section-head">
+          <h2 id="upcoming-heading">Upcoming</h2>
+        </div>
+        <p className="section-note">
+          Dated for cinemas. A streaming app is listed only after one actually has the film.
+        </p>
+        <div className="grid">
+          {upcoming.map((movie) => (
             <MovieCard key={movie.id} movie={movie} />
           ))}
         </div>
@@ -66,7 +81,7 @@ export function Home() {
           sit under each title.
         </p>
         <div className="chip-row" role="group" aria-label="Choose a film you already like">
-          {movies.map((movie) => (
+          {movies.filter((movie) => !movie.opens).map((movie) => (
             <button
               key={movie.id}
               type="button"

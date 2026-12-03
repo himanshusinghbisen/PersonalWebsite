@@ -12,7 +12,8 @@ describe('catalog', () => {
       expect(movie.synopsis.length).toBeGreaterThan(120)
       expect(movie.cast.length).toBeGreaterThan(0)
       expect(movie.genres.length).toBeGreaterThan(0)
-      expect(movie.runtime).toBeGreaterThan(60)
+      if (movie.runtime != null) expect(movie.runtime).toBeGreaterThan(60)
+      else expect(movie.opens).toBeTruthy()
       expect(GENRE_COPY[movie.genres[0]]).toBeTruthy()
       for (const offer of movie.watch) {
         expect(PLATFORMS[offer.platform]).toBeTruthy()
@@ -31,7 +32,14 @@ describe('catalog', () => {
       expect.arrayContaining(['chak-de-india', 'dangal', '83']),
     )
     expect(filterMovies({ platform: 'zee5' }).map((movie) => movie.id)).toContain('rrr')
-    expect(movies.filter((movie) => movie.year >= 2020)).toHaveLength(100)
+    expect(movies.filter((movie) => movie.year >= 2020 && !movie.opens)).toHaveLength(101)
+    expect(getMovie('dhurandhar')?.title).toBe('Dhurandhar')
+    expect(getMovie('dhurandhar-the-revenge')?.title).toBe('Dhurandhar: The Revenge')
+    expect(getMovie('ramayana-part-1')?.title).toBe('Ramayana: Part 1')
+    expect(getMovie('drishyam-3')?.watch[0]?.platform).toBe('netflix')
+    expect(getMovie('king')?.opens).toBe('24 December 2026')
+    expect(getMovie('eetha')?.opens).toBe('4 December 2026')
+    expect(getMovie('avengers-doomsday')?.opens).toBe('17 December 2026')
     expect(getMovie('3-idiots')?.watch).toEqual([])
   })
 
