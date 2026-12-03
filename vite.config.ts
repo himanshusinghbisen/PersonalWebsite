@@ -1,11 +1,15 @@
-/// <reference types="vitest/config" />
+import { cloudflare } from '@cloudflare/vite-plugin'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
+function envVar(name: string): string | undefined {
+  return (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.[
+    name
+  ]
+}
+
 function siteBase(): string {
-  const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process
-    ?.env
-  const raw = env?.VITE_BASE || '/'
+  const raw = envVar('VITE_BASE') || '/'
   if (raw === '/') return '/'
   return `/${raw.replace(/^\/|\/$/g, '')}/`
 }
@@ -13,15 +17,9 @@ function siteBase(): string {
 // https://vitejs.dev/config/
 export default defineConfig({
   base: siteBase(),
-  plugins: [react()],
+  plugins: [envVar('VITEST') ? null : cloudflare(), react()],
   server: {
     host: true,
     port: 5173,
-  },
-  test: {
-    globals: true,
-    environment: 'jsdom',
-    setupFiles: './src/test/setup.ts',
-    css: true,
   },
 })
