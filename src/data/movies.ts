@@ -4,6 +4,7 @@ import type { Movie } from '../types'
  * Curated Indian films. Synopses are original short guides.
  * Watch offers match JustWatch India in December 2026.
  * Trailer ids are official YouTube uploads that were checked by title.
+ * Thumbnails are the still from that same upload.
  */
 export const movies: Movie[] = [
   {
@@ -206,6 +207,8 @@ export const movies: Movie[] = [
     synopsis:
       'Vidya Bagchi arrives in Kolkata, pregnant and precise, asking guest houses about a man who does not seem to exist. Sujoy Ghosh sets the search against Durga Puja crowds, a contract killer with a polite smile, and a file that uses the wrong name. She stays polite. She does not move.',
     palette: ['#3d2a4a', '#e07a5f'],
+    trailerId: 'rsjamVgPoI8',
+    trailerKind: 'trailer',
     watch: [{ platform: 'prime', access: 'subscription' }],
     justwatch: 'https://www.justwatch.com/in/movie/kahaani',
   },
@@ -280,6 +283,8 @@ export const movies: Movie[] = [
     synopsis:
       'Piku organises her life around a father who will discuss his digestion with anyone who cannot escape the car. A taxi driver agrees to take them to Kolkata and ends up inside an argument that is really a love story. Shoojit Sircar lets the three of them tell the truth by accident.',
     palette: ['#5c3d2e', '#e7c8a0'],
+    trailerId: 'oeiKUlUUNQ8',
+    trailerKind: 'trailer',
     watch: [{ platform: 'sonyliv', access: 'with-ads' }],
     justwatch: 'https://www.justwatch.com/in/movie/piku',
   },
@@ -297,6 +302,8 @@ export const movies: Movie[] = [
     synopsis:
       'Before a wedding, three friends go to Spain and accept a dare each: the sea, the sky, and the conversation they have been avoiding since college. Zoya Akhtar lets the holiday stay sunlit, then uncomfortable. It is a friendship film about the life you keep scheduling for later.',
     palette: ['#0e4f6e', '#f6d27a'],
+    trailerId: 'FJrpcDgC3zU',
+    trailerKind: 'trailer',
     watch: [{ platform: 'netflix', access: 'subscription' }],
     justwatch: 'https://www.justwatch.com/in/movie/zindagi-na-milegi-dobara',
   },
@@ -314,6 +321,8 @@ export const movies: Movie[] = [
     synopsis:
       'Kabir Khan leaves hockey in disgrace after a lost final, then gets the women’s national side that the federation barely notices. Sixteen players arrive as states and have to leave as one team. Shimit Amin makes the locker room matter as much as the final, which is why the film still gets quoted in stadiums.',
     palette: ['#0f3d2e', '#f4c430'],
+    trailerId: '6a0-dSMWm5g',
+    trailerKind: 'trailer',
     watch: [{ platform: 'netflix', access: 'subscription' }],
     justwatch: 'https://www.justwatch.com/in/movie/chak-de-india',
   },
@@ -350,6 +359,8 @@ export const movies: Movie[] = [
     synopsis:
       'During a festival in Chanderi, men who answer when someone calls their name disappear, and only their clothes are left. Vicky, the local tailor, tries to flirt and survive the same week. Amar Kaushik treats the legend seriously enough for the jokes to land, then turns the joke back on the men.',
     palette: ['#241433', '#e23d6a'],
+    trailerId: 'gzeaGcLLl_A',
+    trailerKind: 'trailer',
     watch: [
       { platform: 'prime', access: 'subscription' },
       { platform: 'jiohotstar', access: 'subscription' },
@@ -393,6 +404,8 @@ export const movies: Movie[] = [
     synopsis:
       'Vanthiyathevan carries word between a crown prince, his brother, and a court that is already choosing sides. Mani Ratnam opens the Chola world through Nandini, who has her own account to settle with the throne. Part I is a political epic that enjoys its names, its rivers, and its unfinished threats.',
     palette: ['#4a2c17', '#e6c98a'],
+    trailerId: 'D4qAQYlgZQs',
+    trailerKind: 'trailer',
     watch: [
       { platform: 'prime', access: 'subscription' },
       { platform: 'mxplayer', access: 'with-ads' },

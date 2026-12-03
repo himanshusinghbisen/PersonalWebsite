@@ -54,5 +54,10 @@ export function youtubeEmbedUrl(trailerId: string): string {
   return `https://www.youtube-nocookie.com/embed/${trailerId}`
 }
 
+/** Official trailer still. hqdefault is 4:3 with bars; a 16:9 frame crops those bars away. */
+export function youtubeThumbnailUrl(trailerId: string): string {
+  return `https://i.ytimg.com/vi/${trailerId}/hqdefault.jpg`
+}
+
 export const AVAILABILITY_NOTE =
   'India catalogue, checked December 2026. Apps change their libraries, so each button opens that platform’s own search rather than a link that can go dead.'

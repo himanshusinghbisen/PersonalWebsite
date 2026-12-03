@@ -230,7 +230,7 @@ h2 { font-size: 1.8rem; margin: 0; }
   --from: #5a1e2b;
   --to: #e6b15a;
   position: relative;
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 16 / 9;
   border-radius: 0.8rem;
   overflow: hidden;
   color: white;
@@ -242,7 +242,15 @@ h2 { font-size: 1.8rem; margin: 0; }
   justify-content: space-between;
   padding: 0.8rem;
 }
-.poster-hero { aspect-ratio: 4 / 5; min-height: 280px; }
+.poster-hero { aspect-ratio: 16 / 9; }
+.poster-photo { padding: 0; background: #1a1208; }
+.poster-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .poster-kicker { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .poster-title {
   font-family: var(--serif);
