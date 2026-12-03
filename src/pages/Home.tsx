@@ -23,9 +23,9 @@ export function Home() {
           <p className="eyebrow">Bollywood and Indian cinema</p>
           <h1>Find the next film you will actually tell someone about.</h1>
           <p className="lede">
-            Pick by genre or artist, read a short synopsis, see which OTT app has it in India,
-            and open the official YouTube trailer. Choose one film and the shelf answers with
-            what to watch next.
+            Pick by genre or artist, read a short synopsis, see where it streams in India and
+            in the United States, and open the official YouTube trailer. Choose one film and
+            the shelf answers with what to watch next.
           </p>
           <div className="hero-actions">
             <Link className="button" to={`/movie/${featured.id}`}>

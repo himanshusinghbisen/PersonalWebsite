@@ -23,6 +23,9 @@ export type PlatformId =
   | 'zee5'
   | 'sonyliv'
   | 'mxplayer'
+  | 'hulu'
+  | 'fubo'
+  | 'sunnxt'
 
 export type WatchAccess = 'subscription' | 'with-ads'
 
@@ -48,6 +51,7 @@ export interface Movie {
   /** Official YouTube video id, when one was confirmed. */
   trailerId?: string
   trailerKind?: 'trailer' | 'teaser'
+  /** India offers checked on JustWatch in December 2026. The movies filter uses this list. */
   watch: WatchOffer[]
   /** JustWatch India page used to check offers in December 2026. */
   justwatch: string

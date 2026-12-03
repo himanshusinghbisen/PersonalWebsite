@@ -7,6 +7,7 @@ import { MovieCard } from '../components/MovieCard'
 import { Poster } from '../components/Poster'
 import { Trailer } from '../components/Trailer'
 import { WatchOffers } from '../components/WatchOffers'
+import { YourReview } from '../components/YourReview'
 
 export function MoviePage() {
   const { id } = useParams()
@@ -67,6 +68,7 @@ export function MoviePage() {
       </div>
 
       <WatchOffers movie={movie} />
+      <YourReview movie={movie} />
       <Trailer movie={movie} />
 
       <section className="panel" aria-labelledby="cast-heading">

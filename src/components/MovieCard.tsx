@@ -7,6 +7,7 @@ import { Poster } from './Poster'
 export function MovieCard({ movie, reason }: { movie: Movie; reason?: string }) {
   const saved = useSaved()
   const on = saved.has(movie.id)
+  // The short line names the India app. A US-only service is not shown here.
   const offer = movie.watch[0]
   const meta = movie.opens
     ? `In cinemas ${movie.opens} · ${movie.language}`

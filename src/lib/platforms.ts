@@ -36,6 +36,21 @@ export const PLATFORMS: Record<
     short: 'MX Player',
     search: (title) => `https://www.mxplayer.in/search?q=${encodeURIComponent(title)}`,
   },
+  hulu: {
+    name: 'Hulu',
+    short: 'Hulu',
+    search: (title) => `https://www.hulu.com/search?q=${encodeURIComponent(title)}`,
+  },
+  fubo: {
+    name: 'fuboTV',
+    short: 'fuboTV',
+    search: (title) => `https://www.fubo.tv/search?q=${encodeURIComponent(title)}`,
+  },
+  sunnxt: {
+    name: 'Sun NXT',
+    short: 'Sun NXT',
+    search: (title) => `https://www.sunnxt.com/search?q=${encodeURIComponent(title)}`,
+  },
 }
 
 export const ACCESS_LABEL: Record<WatchAccess, string> = {
@@ -60,4 +75,4 @@ export function youtubeThumbnailUrl(trailerId: string): string {
 }
 
 export const AVAILABILITY_NOTE =
-  'India catalogue, checked December 2026. Apps change their libraries, so each button opens that platform’s own search rather than a link that can go dead.'
+  'India and the United States were each checked in December 2026. Apps change their libraries, so each button opens that platform’s own search rather than a link that can go dead.'

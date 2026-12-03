@@ -4,7 +4,8 @@ import { since2020 } from './since-2020'
 
 /**
  * Curated Indian films. Synopses are original short guides.
- * Watch offers match JustWatch India in December 2026.
+ * India watch offers match JustWatch India in December 2026.
+ * United States offers live in watch-us.ts, from JustWatch US the same month.
  * Trailer ids are official YouTube uploads that were checked by title.
  * Thumbnails are the still from that same upload.
  */

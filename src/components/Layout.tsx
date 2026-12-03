@@ -7,6 +7,7 @@ const LINKS = [
   { to: '/genres', label: 'Genres' },
   { to: '/artists', label: 'Artists' },
   { to: '/saved', label: 'Saved' },
+  { to: '/reviews', label: 'Reviews' },
 ]
 
 export function Layout() {
@@ -90,7 +91,7 @@ export function Layout() {
           the streaming apps. Synopses are written for this site. Trailer embeds and watch links
           go to YouTube and the platforms themselves.
         </p>
-        <p>Streaming offers are for India and were checked in December 2026.</p>
+        <p>Streaming offers for India and the United States were checked in December 2026.</p>
       </footer>
       </div>
     </>

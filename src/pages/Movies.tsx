@@ -45,7 +45,9 @@ export function Movies() {
         <p>
           {results.length} {results.length === 1 ? 'film' : 'films'}
           {query.language ? ` in ${query.language}` : ''}
-          {query.platform ? ` on ${PLATFORMS[query.platform as keyof typeof PLATFORMS]?.name ?? query.platform}` : ''}
+          {query.platform
+            ? ` on ${PLATFORMS[query.platform as keyof typeof PLATFORMS]?.name ?? query.platform} in India`
+            : ''}
           .
         </p>
       </header>
@@ -73,7 +75,7 @@ export function Movies() {
           </select>
         </label>
         <label>
-          OTT
+          India OTT
           <select
             value={query.platform}
             onChange={(event) => update('platform', event.target.value)}
