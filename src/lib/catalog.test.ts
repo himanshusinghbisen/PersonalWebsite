@@ -27,11 +27,11 @@ describe('catalog', () => {
       'jai-bhim',
       'soorarai-pottru',
     ])
-    expect(filterMovies({ genre: 'Sports' }).map((movie) => movie.id).sort()).toEqual([
-      'chak-de-india',
-      'dangal',
-    ])
-    expect(filterMovies({ platform: 'zee5' }).map((movie) => movie.id)).toEqual(['rrr'])
+    expect(filterMovies({ genre: 'Sports' }).map((movie) => movie.id)).toEqual(
+      expect.arrayContaining(['chak-de-india', 'dangal', '83']),
+    )
+    expect(filterMovies({ platform: 'zee5' }).map((movie) => movie.id)).toContain('rrr')
+    expect(movies.filter((movie) => movie.year >= 2020)).toHaveLength(100)
     expect(getMovie('3-idiots')?.watch).toEqual([])
   })
 

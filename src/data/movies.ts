@@ -1,4 +1,5 @@
 import type { Movie } from '../types'
+import { since2020 } from './since-2020'
 
 /**
  * Curated Indian films. Synopses are original short guides.
@@ -533,6 +534,7 @@ export const movies: Movie[] = [
     watch: [{ platform: 'prime', access: 'subscription' }],
     justwatch: 'https://www.justwatch.com/in/movie/the-great-indian-kitchen',
   },
+  ...since2020,
 ]
 
 export const FEATURED_ID = '12th-fail'
