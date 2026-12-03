@@ -19,13 +19,13 @@ npm run lint
 
 The site is a static `dist/` folder, so either host below is free.
 
-### Cloudflare Pages → desicinemahub.pages.dev
+### Cloudflare Workers → desicinemahub
 
 1. Push this project to a GitHub repository.
-2. In Cloudflare Pages, create a project named **desicinemahub**.
-3. Build command: `npm run build`. Output directory: `dist`.
+2. In Cloudflare, create a Worker named **desicinemahub** and connect this repository.
+3. Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
 4. Leave `VITE_BASE` unset (it defaults to `/`).
-5. `public/_redirects` sends every path to `index.html`, so film links keep working.
+5. `wrangler.jsonc` serves `index.html` for unknown paths, so film links keep working.
 
 ### GitHub Pages → himanshusinghbisen.github.io/desicinemahub
 
